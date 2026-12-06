@@ -1,0 +1,49 @@
+.frac {
+  display: inline-grid;
+  vertical-align: middle;
+  text-align: center;
+  font-size: .85em;
+  line-height: 1;
+  margin-inline: .08em;
+  font-variant-numeric: tabular-nums;
+}
+.frac > :first-child { border-bottom: 1px solid; padding: 0 .09em .04em; }
+.frac > :last-child { padding-top: .04em; }
+.worked { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.worked article { padding: 4px 10px; }
+.worked article + article { border-left: 1px dashed var(--rule); }
+.worked h3 { color: var(--mint); font-size: 1em; margin-bottom: 4px; }
+.worked ol { padding-left: 1.6em; line-height: 1.35; margin-block: 6px; }
+.worked li { padding-block: 2px; }
+.estimate, .answers { border-top: 1px dashed var(--rule); padding-top: 5px; }
+.answers { margin-top: 5px; }
+.math-figure { display: block; width: 100%; height: 54px; margin: 4px 0; }
+.unit .worked { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.unit .answers p { margin-top: 2px; }
+@media screen and (max-width: 760px) {
+  .unit .worked { grid-template-columns: 1fr; }
+}
+.biscuits, .pairs { display: flex; align-items: center; gap: 6px; height: 45px; margin: 2px 0; }
+.biscuits i {
+  width: 33px; height: 33px; border-radius: 50%; border: 1.5px solid #865c27;
+  background: repeating-conic-gradient(from -1deg, #865c27 0deg 3deg, #ffcf80 3deg 120deg);
+}
+.pairs { gap: 4px; }
+.pairs span { display: flex; align-items: center; padding: 4px 2px; border: 1px solid #a03d58; border-radius: 7px; }
+.pairs i { width: 17px; height: 17px; border-radius: 50%; background: conic-gradient(#98632b 0 2deg, #ffc878 2deg 118deg, #98632b 118deg 120deg, transparent 120deg); transform: rotate(-60deg); }
+.motto { position: relative; }
+.motto::before { content: ""; position: absolute; right: 14px; top: -4px; width: 35px; height: 8px; background: var(--tape); transform: rotate(5deg); }
+@media screen and (max-width: 760px) {
+  .worked { grid-template-columns: 1fr; }
+  .worked article + article { border-left: 0; border-top: 1px dashed var(--rule); }
+  .worked article { padding: 8px 0; }
+}
+@media print {
+  .lesson { font-size: 11pt; zoom: .90; }
+  .lesson h1 { font-size: 23pt; }
+  .lesson h2, .lesson .card h3 { font-size: 13pt; }
+  .worked ol { margin-block: 3px; }
+  .worked li { padding-block: 1px; }
+  .worked h3 { font-size: 12pt; }
+  .lesson .panel, .catalog-list article { break-inside: avoid; }
+}
